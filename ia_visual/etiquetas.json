@@ -1,0 +1,24 @@
+{
+  "sub": {
+    "Iluminacion": "a broken or faulty ceiling light, light bulb or lighting fixture in a school building",
+    "Instalaciones electricas": "damaged electrical wiring, exposed cable, power outlet or electrical switch",
+    "Puertas y ventanas": "a damaged door, door lock, window or broken window glass",
+    "Computadoras": "a faulty desktop computer, laptop, keyboard or computer monitor",
+    "Proyectores": "a malfunctioning classroom multimedia projector or projection screen",
+    "Red e internet": "a network router, Wi-Fi access point, Ethernet cable or network equipment",
+    "Sillas": "a damaged classroom chair or seat",
+    "Mesas": "a damaged table, workbench or table leg",
+    "Escritorios": "a damaged office desk or desk drawer",
+    "Residuos": "an overflowing garbage bin or accumulated rubbish and waste",
+    "Limpieza de ambientes": "a dirty room, dust, spilled liquid or unclean classroom floor",
+    "Accesos": "a blocked entrance, emergency exit or access control gate",
+    "Senalizacion": "a broken, fallen or unreadable safety sign or signboard",
+    "Agua": "a leaking water faucet, pipe or water supply system",
+    "Servicios higienicos": "a damaged toilet, bathroom, washbasin or sanitary fixture"
+  },
+  "nivel": {
+    "baja": "minor cosmetic damage such as a small surface scratch, stain or light wear",
+    "media": "a visibly damaged or malfunctioning facility that needs repair but no obvious immediate danger",
+    "alta": "severe visible damage, exposed electrical hazard, extensive flooding or blocked emergency exit"
+  }
+}

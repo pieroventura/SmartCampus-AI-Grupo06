@@ -1,0 +1,13 @@
+{
+  "semilla": 20261218,
+  "n": 300,
+  "particiones": {
+    "entrenamiento": 210,
+    "validacion": 45,
+    "prueba": 45
+  },
+  "origen": "casos ficticios e ilustraciones procedurales; sin personas, fotos reales ni resultados de encuesta",
+  "dataset_sha256": "dcf5528cd7ad8be5b242a75784d4bd4be00cc4776275a0a4f3dd19dea368a498",
+  "banco_sha256": "6b899c470eb2e16c46deb982005e8b39f5e28894ea82498ef53d2562c5a39b3a",
+  "generador_sha256": "22bb28bd98dd4ab42be77e84930c4e177a13bd53996c68391129a7cd1dd06c6c"
+}

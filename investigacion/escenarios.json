@@ -1,0 +1,77 @@
+{
+"Iluminacion":{
+"objeto":["luminaria del techo","foco del pasillo","lámpara del corredor"],
+"baja":["El difusor tiene polvo, pero hay iluminación suficiente.","La cubierta quedó opaca y las demás lámparas funcionan.","La carcasa presenta una mancha pequeña sin pérdida de brillo."],
+"media":["Una lámpara se apagó y quedó una zona difícil de ver.","La iluminación parpadea durante la clase y distrae.","Parte del corredor quedó oscura; aún hay iluminación alternativa."],
+"alta":["El tramo de escaleras quedó completamente oscuro y hay riesgo de caída.","No se distingue el desnivel de la salida en plena actividad y no existe otra luz.","Toda la ruta de evacuación está sin iluminación y las personas no pueden pasar con seguridad."]},
+"Instalaciones electricas":{
+"objeto":["tomacorriente de pared","enchufe del aula","punto de energía"],
+"baja":["La tapa tiene una marca de desgaste y el suministro sigue normal.","El marco plástico está decolorado, sin partes expuestas.","Se ve un rayón en la placa, pero está firme."],
+"media":["No llega corriente a una toma; existe otra cercana.","La conexión pierde alimentación al utilizarse y requiere revisión.","Un punto dejó de suministrar energía, aunque hay alternativa disponible."],
+"alta":["Un cable expuesto emite chispas junto a una zona de circulación.","Se percibe olor a quemado y hay conductores al alcance de estudiantes.","La salida eléctrica está humeando; hay peligro inmediato para quienes están cerca."]},
+"Puertas y ventanas":{
+"objeto":["ventana del salón","puerta del ambiente","marco de acceso"],
+"baja":["Hay una raspadura pequeña en el marco y abre normalmente.","El acabado de la hoja se desprendió en un punto sin afectar su uso.","Una mancha superficial en el vidrio no impide la apertura."],
+"media":["La hoja se atasca al cerrar y debe ser revisada.","El cierre de la ventana no encaja; es posible usar otra.","La bisagra está floja y obliga a abrir con cuidado."],
+"alta":["El vidrio está roto con fragmentos que pueden caer sobre los usuarios.","Un panel quebrado cuelga sobre un tránsito de alumnos.","El marco está a punto de desprenderse y supone riesgo de lesiones."]},
+"Computadoras":{
+"objeto":["equipo informático","monitor de escritorio","ordenador del laboratorio"],
+"baja":["La cubierta del monitor está rayada, pero el equipo funciona.","El teclado tiene desgaste visible y responde normalmente.","La carcasa está marcada sin pérdida de funcionalidad."],
+"media":["La computadora no arranca y hay puestos libres en el laboratorio.","El monitor no muestra imagen, pero podemos cambiar de equipo.","La estación se congela durante la práctica; queda una de reemplazo."],
+"alta":["Varios equipos dejaron de funcionar durante un examen y no hay reemplazo.","El laboratorio perdió todas las estaciones de trabajo en una evaluación en curso.","Las computadoras disponibles no responden y el examen programado quedó detenido."]},
+"Proyectores":{
+"objeto":["proyector de clase","equipo de proyección","pantalla multimedia"],
+"baja":["La carcasa tiene una mancha pequeña y la proyección es normal.","El equipo tiene polvo exterior sin afectar la imagen.","El soporte presenta desgaste superficial, pero mantiene firmeza."],
+"media":["El aparato enciende sin mostrar la diapositiva y existe una pantalla de apoyo.","La imagen del proyector se vuelve borrosa durante la exposición.","Se interrumpe la proyección de manera ocasional; hay otro salón disponible."],
+"alta":["El sistema de proyección falla en una evaluación colectiva y no hay alternativa.","El único equipo multimedia no enciende durante una sustentación obligatoria.","La presentación institucional quedó interrumpida por una pantalla sin señal y ningún reemplazo."]},
+"Red e internet":{
+"objeto":["router del pabellón","punto de acceso inalámbrico","conexión wifi"],
+"baja":["La conexión se ralentiza unos segundos sin interrumpir las tareas.","El equipo de red tiene polvo exterior y mantiene el enlace.","Se observa una demora ligera al cargar páginas."],
+"media":["El wifi se desconecta por intervalos y tenemos una conexión alternativa.","El punto de acceso de un salón dejó de responder.","La conexión de varios puestos es inestable, pero se puede trabajar en otra sala."],
+"alta":["El enlace del laboratorio cayó durante una prueba en línea sin conexión alternativa.","No hay acceso a la plataforma durante una evaluación y todos los usuarios están afectados.","Toda la red del ambiente se desconectó; quedó imposible continuar el examen."]},
+"Sillas":{
+"objeto":["silla del aula","asiento de estudiante","respaldo de mobiliario"],
+"baja":["El asiento tiene una marca pequeña y permanece estable.","El respaldo está raspado, sin piezas flojas.","La pintura presenta desgaste, pero soporta el uso normal."],
+"media":["Una pata de la silla se mueve al sentarse; se retiró del uso.","El respaldo quedó suelto y requiere ajuste; hay asientos de repuesto.","El asiento se inclina ligeramente y se apartó para reparar."],
+"alta":["El asiento se quebró de forma repentina y podría causar una caída.","Una pata se desprendió mientras se utilizaba y el mobiliario está inestable.","La estructura de la silla está rota y presenta riesgo inmediato de lesión."]},
+"Mesas":{
+"objeto":["mesa de trabajo","mesa del aula","tablero de apoyo"],
+"baja":["El tablero presenta manchas que no afectan su estabilidad.","La superficie tiene raspones superficiales y sigue firme.","Un borde está despintado sin dañar la estructura."],
+"media":["Una pata quedó floja y la mesa oscila al escribir.","El tablero se mueve al apoyar materiales; hay otra mesa disponible.","La estructura de apoyo está desnivelada y necesita ajuste."],
+"alta":["La cubierta está por desprenderse y podría caer sobre quienes trabajan.","El soporte cedió y varios materiales pueden caer.","Una mesa con patas quebradas representa riesgo de colapso en un área concurrida."]},
+"Escritorios":{
+"objeto":["escritorio de oficina","puesto administrativo","mueble con cajones"],
+"baja":["La superficie del escritorio tiene una marca de uso y sigue estable.","Hay un rayón en el cajón sin afectar el cierre.","El acabado del borde se desgastó y no dificulta trabajar."],
+"media":["Un cajón no abre y otro permite guardar los materiales.","El escritorio se mueve al escribir y necesita una reparación.","La manija quedó floja y el compartimento se atasca al abrir."],
+"alta":["Un cajón pesado se ha desprendido y puede caer sobre una persona.","La estructura del puesto cedió y existe riesgo para el usuario.","Un soporte quebrado ha dejado la superficie inclinada con posibilidad de caída inmediata."]},
+"Residuos":{
+"objeto":["contenedor del patio","tacho de basura","punto de residuos"],
+"baja":["El recipiente contiene pocos desechos y hay espacio libre.","Se observan algunos residuos cercanos; no obstaculizan el paso.","La papelera requiere limpieza de rutina y no ha rebosado."],
+"media":["El contenedor está lleno y hay bolsas a su alrededor.","Se acumulan desechos junto al recipiente y existe otra zona de tránsito.","Varios desperdicios quedaron fuera del tacho y necesitan retiro."],
+"alta":["Las bolsas bloquearon la única salida del ambiente.","Los residuos desbordados ocupan una ruta de evacuación y producen peligro de tropiezo.","La acumulación impide el paso seguro durante una actividad concurrida."]},
+"Limpieza de ambientes":{
+"objeto":["zona de piso","superficie del corredor","ambiente de estudio"],
+"baja":["Se observa polvo en un área pequeña y el ambiente puede usarse.","Hay una marca de suciedad localizada que no afecta el paso.","La superficie requiere un repaso de limpieza rutinario."],
+"media":["El piso tiene manchas extendidas y necesita limpieza; la circulación es posible.","Una bebida se derramó en un sector delimitado y hay otro paso.","Hay suciedad acumulada en varias superficies del salón."],
+"alta":["El piso mojado ocupa una ruta concurrida y presenta riesgo de caída.","Un derrame extenso impide caminar con seguridad.","Hay líquido resbaladizo en el único acceso utilizado por estudiantes."]},
+"Accesos":{
+"objeto":["portón del pabellón","salida del corredor","entrada controlada"],
+"baja":["El lector tiene una marca exterior y el acceso funciona.","La superficie del portón está rayada sin impedir que abra.","El área de ingreso necesita limpieza, pero permanece libre."],
+"media":["El lector de ingreso responde de forma intermitente; hay otra puerta.","El portón tarda en abrir y produce demoras en el ingreso.","Un acceso secundario no funciona, aunque la salida principal está disponible."],
+"alta":["La única salida de emergencia está bloqueada durante la ocupación del ambiente.","Una barrera impide evacuar el salón con seguridad.","El paso principal quedó cerrado sin alternativa para las personas que deben salir."]},
+"Senalizacion":{
+"objeto":["cartel informativo","señal de orientación","letrero de seguridad"],
+"baja":["El cartel tiene una marca en el borde y aún se lee claramente.","La pintura del marco está desgastada sin afectar la información.","La placa presenta un rayón pequeño fuera del mensaje."],
+"media":["El aviso del pasillo perdió contraste y es difícil de leer.","Parte del letrero quedó cubierta y se necesita reponerlo.","La indicación está inclinada y no se distingue desde lejos."],
+"alta":["La señal de evacuación se desprendió y la ruta quedó sin identificación.","El único aviso de salida quedó destruido durante el uso del salón.","El cartel suspendido está suelto y puede caer encima del tránsito de personas."]},
+"Agua":{
+"objeto":["grifo de lavadero","punto de agua","tubería de suministro"],
+"baja":["Se observa un goteo pequeño al cerrar la llave.","Hay una marca de humedad localizada sin charco.","El grifo pierde una gota ocasional, el ambiente sigue usable."],
+"media":["La tubería presenta una fuga localizada que requiere reparación.","Se acumula agua cerca del lavadero y hay otro acceso disponible.","El grifo no cierra bien y el área quedó parcialmente mojada."],
+"alta":["Una fuga abundante inunda la zona de tránsito y no puede contenerse.","La tubería se rompió y el agua alcanzó una instalación eléctrica cercana.","El flujo de agua cubre todo el piso y vuelve inseguro el único recorrido."]},
+"Servicios higienicos":{
+"objeto":["inodoro del baño","lavabo sanitario","servicio del pabellón"],
+"baja":["El lavabo presenta una marca de uso, pero funciona.","Hay una mancha superficial en el sanitario sin afectar su funcionamiento.","La tapa está raspada y se mantiene firme."],
+"media":["Un inodoro está obstruido y hay otro baño disponible.","El lavamanos no drena correctamente, aunque hay alternativa.","Un sanitario quedó fuera de servicio por una falla localizada."],
+"alta":["El desborde del sanitario inundó el único baño disponible del área.","El agua contaminada salió del baño hacia una ruta utilizada por estudiantes.","Varios sanitarios rebosan y el servicio del pabellón quedó inutilizable."]}
+}

@@ -1,0 +1,11 @@
+app/config.php
+storage/*
+!storage/.htaccess
+!storage/.gitkeep
+
+.env
+.env.*
+__pycache__/
+ia_visual/.venv/
+ia_visual/.cache/
+investigacion/.venv/

@@ -1,0 +1,16 @@
+categoria;subcategoria;palabras;baja;media;alta;prueba;referencia
+Infraestructura;Iluminacion;foco luminaria luz;Foco opaco con luz suficiente;Una luminaria no enciende;Escalera sin luz con riesgo de caída;El foco de la sala no enciende;media
+Infraestructura;Instalaciones electricas;enchufe cable tomacorriente;Tapa de enchufe con mancha superficial;Tomacorriente sin corriente en una mesa;Cable expuesto con riesgo eléctrico;Hay riesgo por un enchufe con chispas;alta
+Infraestructura;Puertas y ventanas;puerta ventana cerradura;Ventana con rayón superficial;Puerta con cerradura atascada;Ventana rota con riesgo de caída;Puerta con mancha superficial;baja
+Tecnologia;Computadoras;computadora equipo monitor;Monitor con rayón superficial;Computadora no enciende;Falla de computadoras paraliza todo el examen;El monitor no enciende en el laboratorio;media
+Tecnologia;Proyectores;proyector imagen pantalla;Proyector con mancha superficial exterior;Proyector enciende sin imagen;Falla del proyector paraliza todo el examen;El proyector no muestra imagen;media
+Tecnologia;Red e internet;internet red wifi;Red lenta ocasional sin impacto;Wifi intermitente en una sala;Caída de internet paraliza todo el examen;Falla de red paraliza el examen;alta
+Mobiliario;Sillas;silla asiento respaldo;Silla con rayón superficial;Respaldo de silla flojo;Asiento roto con riesgo de caída;La silla tiene un rayón pequeño;baja
+Mobiliario;Mesas;mesa tablero;Mesa con mancha superficial;Mesa inestable en una sala;Tablero suelto con riesgo de caída;Mesa con pata inestable;media
+Mobiliario;Escritorios;escritorio cajón;Escritorio con rayón superficial;Cajón del escritorio atascado;Escritorio roto con riesgo de caída;El escritorio tiene un rayón;baja
+Limpieza;Residuos;basura tacho residuos;Tacho con pocos residuos;Tacho de basura lleno;Residuos bloquean única salida;Basura acumulada junto al tacho lleno;media
+Limpieza;Limpieza de ambientes;polvo suciedad derrame;Polvo leve en una esquina;Suciedad acumulada en la sala;Derrame con riesgo de caída;Hay polvo leve en la repisa;baja
+Seguridad;Accesos;acceso salida ingreso;Lector de acceso con rayón superficial;Ingreso intermitente por lector;Única salida bloqueada con riesgo;El acceso de emergencia está bloqueado;alta
+Seguridad;Senalizacion;señal letrero cartel;Cartel con mancha superficial;Señal ilegible en pasillo;Señal de emergencia caída con riesgo;Letrero ilegible junto al aula;media
+Servicios;Agua;agua grifo fuga;Grifo con goteo leve;Fuga de agua localizada;Fuga de agua inunda todo el piso;El grifo tiene goteo leve;baja
+Servicios;Servicios higienicos;baño inodoro lavabo;Lavabo con mancha superficial;Inodoro obstruido en un baño;Desborde de baño inunda todo el piso;El inodoro se desborda e inunda el aula;alta
