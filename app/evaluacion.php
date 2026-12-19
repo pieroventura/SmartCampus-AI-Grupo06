@@ -43,6 +43,7 @@ function evaluarReporte(array $u,string $accion):never {
             $entradaFoto=$foto?['evidencia_id'=>$foto['id'],'sha256'=>$foto['sha256'],'tipo'=>$foto['tipo']]:['evidencia_id'=>$seleccion];
             $cfgBase=['piloto_sha256'=>is_file(__DIR__.'/piloto.csv')?hash_file('sha256',__DIR__.'/piloto.csv'):null,'entrenamiento_sha256'=>is_file(__DIR__.'/entrenamiento_u3.csv')?hash_file('sha256',__DIR__.'/entrenamiento_u3.csv'):null,
                 'bayes_version'=>versionBayes(),'bayes_huella'=>huellaBayes(),'costo_api'=>0];
+            $modeloVision=modeloVisualEsperado();
             $m=null;$scoresTexto=null;$scoresVision=null;$cfgVision=[];$msTexto=0;$msVision=0;$resultados=0;
             $inicio=hrtime(true);$salida=null;$err=null;
             try{$m=entrenar();$salida=sugerir($m,$texto,'reglas');}catch(Throwable $e){$err='No se pudo ejecutar el diccionario de reglas.';}
@@ -61,23 +62,23 @@ function evaluarReporte(array $u,string $accion):never {
             $inicio=hrtime(true);$salida=null;$err=null;
             try{
                 if(!$foto)throw new RuntimeException($errorFoto??'No aplica: la incidencia no tiene una fotografía utilizable.');
-                $m??=entrenar();$r=consultarVision($m,$foto);$scoresVision=$r['scores'];$cfgVision=$r['config'];
+                $m??=entrenar();$r=consultarVision($m,$foto,post('consentimiento_imagen')==='1');$scoresVision=$r['scores'];$cfgVision=$r['config'];
                 $salida=prediccionScores($m,$scoresVision);$resultados++;
             }catch(Throwable $e){
                 $scoresVision=null;
                 $err=!$foto?($errorFoto??'No aplica: la incidencia no tiene una fotografía utilizable.'):
-                    'No se pudo ejecutar el modelo visual. Comprueba que el servicio de visión esté iniciado.';
+                    (str_contains($e->getMessage(),'autorizó el envío')?'Envío remoto de la evidencia no autorizado.':'No se pudo ejecutar el modelo visual. Comprueba el servicio y la configuración.');
             }
             $msVision=msIA($inicio);
-            registrarIA($id,$lote,'imagen','CLIP ViT-B/32 zero-shot v1',$entradaFoto,$salida,
-                $cfgBase+$cfgVision+['modelo'=>'openai/clip-vit-base-patch32'],$msVision,$err);
+            registrarIA($id,$lote,'imagen',$modeloVision['nombre'],$entradaFoto,$salida,
+                $cfgBase+$cfgVision+['modelo'=>$modeloVision['id'],'enfoque'=>$modeloVision['enfoque']],$msVision,$err);
             // Fusión tardía: mezcla las dos distribuciones normalizadas por tarea.
             $inicio=hrtime(true);$salida=null;$err=null;$peso=(float)(config()['ia_peso_texto']??0.5);
             try{
                 if($scoresTexto===null||$scoresVision===null)throw new RuntimeException('Modalidad faltante.');
                 $salida=prediccionScores($m,fusionarScores($scoresTexto,$scoresVision,$peso));$resultados++;
             }catch(Throwable $e){$err='No aplica: se requieren análisis de texto e imagen válidos.';}
-            registrarIA($id,$lote,'multimodal',(versionBayes()==='bayes-2'?'Bayes v2 + CLIP (fusion v1)':'Bayes + CLIP (fusion v1)'),$entrada+['evidencia'=>$entradaFoto],$salida,
+            registrarIA($id,$lote,'multimodal',(versionBayes()==='bayes-2'?'Bayes v2 + ':'Bayes + ').$modeloVision['fusion'].' (fusion v1)',$entrada+['evidencia'=>$entradaFoto],$salida,
                 $cfgBase+['texto'=>$cfgTexto,'imagen'=>$cfgVision,'peso_texto'=>$peso,'peso_imagen'=>1-$peso,
                     'metodo'=>'fusion_tardia','tiempos_componentes_ms'=>['texto'=>$msTexto,'imagen'=>$msVision]],
                 $msTexto+$msVision+msIA($inicio),$err);
@@ -122,6 +123,7 @@ function bloqueAnalisis(array $i):void {
     ?>
     <section class="card spaced">
     <h2>Clasificación inteligente de la incidencia</h2>
+    <?php if((config()['ia_visual_modelo']??'clip')==='auxiliar'):?><p class="ia-error">Modo experimental auxiliar (Regresión logística entrenada con ilustraciones sintéticas). No es CLIP ni debe utilizarse para decisiones reales.</p><?php endif;?>
     <p class="muted">Compara texto, fotografía y su combinación. Las sugerencias son experimentales; la prioridad real debe confirmarse considerando el impacto y el contexto.</p>
     <?php if($filas):?>
     <div class="ia-resultados">
@@ -159,6 +161,9 @@ function bloqueAnalisis(array $i):void {
         <?php if($fotos):?><label>Fotografía para comparar<select name="evidencia_id">
             <?php foreach($fotos as $f):?><option value="<?=(int)$f['id']?>">Evidencia #<?=(int)$f['id']?> · <?=e($f['fecha_creacion'])?></option><?php endforeach;?>
         </select></label><?php else:?><p class="muted">Sin fotografía: solo se ejecutan las condiciones de texto.</p><?php endif;?>
+        <?php if(!empty(config()['ia_visual_remota_autorizada'])&&(config()['ia_visual_url']??'')!=='http://127.0.0.1:8092/clasificar-imagen'):?>
+        <label><input type="checkbox" name="consentimiento_imagen" value="1"> Confirmo que la evidencia está autorizada para procesarse en el servicio externo configurado.</label>
+        <?php endif;?>
         <button class="btn"><?=$filas?'Volver a comparar':'Comparar reglas e IA'?></button>
         <div class="form-error" role="alert" hidden></div>
         </form>

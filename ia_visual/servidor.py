@@ -63,6 +63,8 @@ class ClipVision:
             MODEL, revision=REVISION, local_files_only=offline, use_safetensors=False, weights_only=True
         ).to(self.device).eval()
         self.revision = REVISION
+        self.model_id = MODEL
+        self.version = VERSION
 
     def predict(self, image):
         # Dos comparaciones independientes; los scores son relativos a candidatos.
@@ -103,7 +105,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/salud":
-            self.reply(200, {"ok": True, "model": MODEL, "version": VERSION})
+            self.reply(200, {"ok": True, "model": self.server.vision.model_id, "version": self.server.vision.version})
         else:
             self.reply(404, {"error": "Ruta no encontrada"})
 
@@ -134,12 +136,18 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument("--modelo", choices=("clip","auxiliar"), default="clip", help="CLIP (predeterminado) o auxiliar sintético de B, sin sustitución automática")
     p.add_argument("--offline", action="store_true", help="Usar solo pesos guardados localmente")
     p.add_argument("--descargar", action="store_true", help="Preparar el modelo y salir")
     p.add_argument("--imagen", type=Path, help="Ejecutar diagnóstico real sobre una fotografía local y salir")
     args = p.parse_args()
-    print(f"Cargando {MODEL}...", flush=True)
-    vision = ClipVision(offline=args.offline)
+    if args.modelo == "auxiliar":
+        print("Cargando visión auxiliar sintética LogReg (no CLIP)...", flush=True)
+        from auxiliar import AuxVision
+        vision = AuxVision()
+    else:
+        print(f"Cargando {MODEL}...", flush=True)
+        vision = ClipVision(offline=args.offline)
     if args.descargar:
         print("Modelo preparado correctamente.", flush=True)
         return

@@ -1,5 +1,5 @@
--- SmartCampus AI - Grupo 6 - Tercera unidad - módulo IA
--- MySQL 8.0.16+ | PHP puro | Base nueva, no modifica avance1.
+-- SmartCampus AI - Grupo 6 - Tercera unidad - versión C
+-- MySQL 8.0.16+ / MariaDB 10.6+ | PHP puro | Instalación NUEVA (demostración).
 -- Ejecutar una sola vez en una base nueva. No contiene DROP.
 CREATE DATABASE IF NOT EXISTS smartcampus_ai_avance2
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -118,7 +118,6 @@ CREATE TABLE historial_estados (
   FOREIGN KEY (incidencia_id) REFERENCES incidencias(id),
   FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
   INDEX (incidencia_id, fecha),
-  INDEX idx_clasificaciones_lote (incidencia_id, lote, id),
   CHECK ((estado_anterior IS NULL AND estado_nuevo = 'registrada') OR
     (estado_anterior IS NOT NULL AND estado_anterior <> estado_nuevo))
 ) ENGINE=InnoDB;

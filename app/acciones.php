@@ -3,6 +3,7 @@ declare(strict_types=1);
 function acciones(?array $u):never {
  verificarToken();$a=post('accion');$panel='index.php?p=incidencias';$admin='index.php?p=admin';
  if($a==='registro'){
+  if(empty(config()['registro_abierto']))throw new Fallo('Registro público deshabilitado. Contacta al administrador.',403);
   if($u)throw new Fallo('Cierra sesión antes de crear otra cuenta.',403);
   $n=texto('nombre',3,120);$c=strtolower(texto('correo',5,160));$pw=$_POST['contrasena']??'';
   if(!filter_var($c,FILTER_VALIDATE_EMAIL)||!is_string($pw)||strlen($pw)<8||strlen($pw)>72)throw new Fallo('Correo válido y contraseña de 8 a 72 bytes obligatorios.');
@@ -12,14 +13,19 @@ function acciones(?array $u):never {
  }
  if($a==='acceso'){
   if($u)throw new Fallo('Ya tienes una sesión activa.',403);
-  $intentos=$_SESSION['intentos']??[];$intentos=array_values(array_filter($intentos,fn($t)=>$t>time()-60));if(count($intentos)>=5)throw new Fallo('Demasiados intentos. Prueba en un minuto.',429);$intentos[]=time();$_SESSION['intentos']=$intentos;
-  $f=one('SELECT id,contrasena FROM usuarios WHERE correo=? AND activo=1',[strtolower(post('correo'))]);$pw=$_POST['contrasena']??'';
-  if(!$f||!is_string($pw)||!password_verify($pw,$f['contrasena']))throw new Fallo('Correo o contraseña incorrectos.',401);
-  session_regenerate_id(true);$_SESSION=['usuario_id'=>(int)$f['id']];resultado('¡Qué bueno verte de nuevo!',$panel);
+  $correo=strtolower(post('correo'));$pw=$_POST['contrasena']??'';
+  if(len($correo)>160||!is_string($pw)||strlen($pw)>72)throw new Fallo('Correo o contraseña incorrectos.',401);
+  controlarIntentoAcceso($correo);
+  $f=one('SELECT id,contrasena FROM usuarios WHERE correo=? AND activo=1',[$correo]);
+  // Hash de demostración utilizado solo para igualar el trabajo de verificación ante cuentas inexistentes.
+  $hash=$f['contrasena']??'$2y$12$8Q6Am/SfjLk.86jxJDZKluPcUhbUZdWYd6iLeultc/UMttX22o8DC';
+  $valida=password_verify($pw,$hash);
+  if(!$f||!$valida)throw new Fallo('Correo o contraseña incorrectos.',401);
+  session_regenerate_id(true);$_SESSION=['usuario_id'=>(int)$f['id'],'login_inicio'=>time(),'ultima_actividad'=>time()];resultado('¡Qué bueno verte de nuevo!',$panel);
  }
  requiere($u);
  if(in_array($a,['analizar','revisar'],true)) evaluarReporte($u,$a);
- if($a==='salir'){$_SESSION=[];session_regenerate_id(true);resultado('Sesión cerrada.','index.php');}
+ if($a==='salir'){cerrarSesionSegura();if(quiereJSON())jsonRespuesta(['ok'=>true,'mensaje'=>'Sesión cerrada.','redirect'=>'index.php']);redirigir('index.php');}
  if(in_array($a,['crear','editar'],true)){
   requiere($u,REPORTANTES);$datos=datosIncidencia();$id=$a==='editar'?idvalor(post('id')):0;$foto=cargarFoto();
   try{$id=transaccion(function()use($a,$id,$u,$datos,$foto){if($a==='crear'){

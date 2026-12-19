@@ -1,0 +1,5 @@
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "(^\.|\.(sql|csv|jsonl|md|ini|log|env|cmd|ps1|sh|py)$)">
+  Require all denied
+</FilesMatch>

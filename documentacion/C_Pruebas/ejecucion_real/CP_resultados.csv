@@ -1,0 +1,23 @@
+﻿caso;estado;esperado;resultado_observado;duracion_s
+CP-01;CONFORME;Cuenta estudiante única y hash;"Usuario 8; registro 200, duplicado 409; rol estudiante y contraseña hash.";0.879
+CP-02;CONFORME;Registrar persistente con historial inicial;"Incidencia #4; fila SQL, propietario e historial inicial concordantes.";0.132
+CP-03;CONFORME;Adjunto real persistente, accesible solo por dueño;"#4, evidencia #1; JPEG servido con MIME correcto y SHA-256 e26d778f0f17014907c71a2505f4eae9213464856f5ebd4c550202e173582d44.";0.087
+CP-04;CONFORME;Persistencia tras sesión nueva;"#4 y evidencia #1 accesibles tras cerrar y reingresar; sin sesión evidencia 401.";0.465
+CP-05;CONFORME;Rechazar no técnico y asignar técnico activo;"#4; no técnico 422, técnico activo 4 asignado; prioridad alta.";0.095
+CP-06;CONFORME;Atención/resolución/cierre ordenados;"#4; seis eventos ordenados, solución persistida y cierre confirmado.";0.167
+CP-07;CONFORME;Alcance por perfil y avisos;"#4; dueño/técnico asignado/supervisor/admin visibles, otros reportantes y técnico ajeno no.";0.092
+CP-08;CONFORME;Validación de campos/archivos/límite;"Título vacío, falso JPEG y PNG 5073012 bytes rechazados 422; conteos SQL sin cambios.";0.996
+CP-09;CONFORME;Control de acceso/CSRF/inyección;"#4, foto #1; accesos ajenos 404, CSRF ausente 403, ID inválido 422; BD intacta.";0.461
+CP-10;CONFORME;Catálogo y coherencia categoría/subcategoría;"Ambiente #6 guardado; duplicado 409, subcategoría ajena 422, usuario 403, FK referenciada 409.";0.161
+CP-11;CONFORME;"Comparación agrupada, versión y tiempos; solo gestores";"#5; lote 01c8a47cca97f518102b8941f0580b47; reglas y Bayes v2 reales; visual/fusión no aplican sin foto; gestor autorizado.";0.222
+CP-12;CONFORME;Decisiones aceptar/corregir/descartar;"#5 aceptada, #6 corregida, #7 descartada; orden inválida antes de revisar 409.";0.807
+CP-13;CONFORME;Irrepetibilidad y auditoría;"Revisión repetida 409; tres auditorías únicas asociadas al supervisor 6.";0.37
+CP-14;CONFORME;Paneles/estadísticas concordantes con SQL;"Siete paneles coinciden con SELECT COUNT; cada categoría y ubicación coincide con SQL independiente.";0.632
+CP-15;CONFORME;Caída HTTP, registro error, reintento y continuidad manual;"#8 servicio detenido/error y asignación manual; #9 error inicial y reintento real exitoso.";0.777
+CP-16-AUX;CONFORME;Texto/imagen/fusión con servicio real y trazas;"#10, evidencia #2; modelo smartcampus/vision-auxiliar-logreg; 4 salidas reales, hash y fusión verificados, revisión persistida. No es CLIP.";0.342
+SEG-03;CONFORME;Autenticación servicio visual y validación de entrada;403 sin token y 422 con token válido pero entrada inválida.;0.06
+SEG-04;CONFORME;Caída visual sin sustitución falsa y recuperación;"#11: caída real de visión, texto disponible, imagen/fusión con error; tras reiniciar las 4 salidas reales.";4.475
+CP-16-CLIP;PENDIENTE;Ejecutar CLIP real y fusión con pesos oficiales;No ejecutado: ejecutar suite en modo clip con dependencias/pesos. El modo auxiliar no equivale a CLIP.;0
+SEG-01;CONFORME;Autorización de rol, XSS y cabeceras;"Cabeceras de seguridad; administración 403; texto HTML de #12 mostrado escapado.";0.058
+SEG-02;CONFORME;Limitación persistente de accesos con sesiones separadas;"Cinco intentos 401 y sexto 429 incluso con sesiones nuevas; sin revelar si la cuenta existe.";2.015
+SEG-05;CONFORME;Aislamiento de carpetas privadas con document root public;Cinco rutas privadas fuera del document root público devuelven 403/404.;0.021

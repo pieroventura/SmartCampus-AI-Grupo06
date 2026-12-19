@@ -69,25 +69,50 @@ function evidenciaParaIA(int $id,?int $evidenciaId):?array {
     if($data===false||strlen($data)!==$size)throw new RuntimeException('No se pudo leer la evidencia.');
     return ['id'=>(int)$f['id'],'tipo'=>$f['tipo_archivo'],'sha256'=>hash('sha256',$data),'data'=>$data];
 }
-function consultarVision(array $m,array $foto):array {
-    $cfg=config();$token=(string)($cfg['ia_visual_token']??getenv('SMARTCAMPUS_VISION_TOKEN')?:'');
-    if(preg_match('/[\r\n]/',$token))throw new RuntimeException('Token de visión inválido.');
+function modeloVisualEsperado():array {
+    $modo=(string)(config()['ia_visual_modelo']??'clip');
+    if($modo==='clip')return ['id'=>'openai/clip-vit-base-patch32','version'=>'smartcampus-clip-zeroshot-v1',
+        'revision'=>'3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268','nombre'=>'CLIP ViT-B/32 zero-shot v1','fusion'=>'CLIP','enfoque'=>'zero-shot'];
+    if($modo==='auxiliar'){
+        $archivos=[__DIR__.'/../investigacion/dataset/casos.csv',__DIR__.'/../investigacion/evaluar_experimento.py',__DIR__.'/../ia_visual/auxiliar.py'];
+        $hashes=[];foreach($archivos as $a){if(!is_file($a))throw new RuntimeException('Falta investigación auxiliar.');$hashes[]=hash_file('sha256',$a);}
+        return ['id'=>'smartcampus/vision-auxiliar-logreg','version'=>'smartcampus-auxiliar-logreg-v1',
+            'revision'=>hash('sha256',implode(':',$hashes)),'nombre'=>'Visión auxiliar LogReg (sintética)','fusion'=>'LogReg auxiliar','enfoque'=>'auxiliar_sintetico'];
+    }
+    throw new RuntimeException('Modelo de visión no permitido.');
+}
+function destinoVision(string $url,string $token,bool $permitirRemoto):array {
+    if($token!==''&&(!preg_match('/^[A-Za-z0-9._~\-]{32,256}$/D',$token)))throw new RuntimeException('Token de visión inválido.');
+    if($url==='http://127.0.0.1:8092/clasificar-imagen')return ['url'=>$url,'transporte'=>'http_local'];
+    if(!$permitirRemoto||strlen($token)<32||!filter_var($url,FILTER_VALIDATE_URL))throw new RuntimeException('Servicio remoto no autorizado o sin token.');
+    $u=parse_url($url);
+    if(!$u||strtolower($u['scheme']??'')!=='https'||empty($u['host'])||isset($u['user'])||isset($u['pass'])||
+        isset($u['query'])||isset($u['fragment'])||!str_ends_with($u['path']??'','/clasificar-imagen'))throw new RuntimeException('Se requiere una URL HTTPS de clasificación autorizada.');
+    return ['url'=>$url,'transporte'=>'https_remoto'];
+}
+function consultarVision(array $m,array $foto,bool $consentimientoRemoto=false):array {
+    $cfg=config();$token=(string)($cfg['ia_visual_token']??'');
+    $dest=destinoVision((string)($cfg['ia_visual_url']??'http://127.0.0.1:8092/clasificar-imagen'),$token,!empty($cfg['ia_visual_remota_autorizada']));
+    if($dest['transporte']!=='http_local'&&!$consentimientoRemoto)throw new RuntimeException('No se autorizó el envío de la foto al servicio remoto.');
+    $esperado=modeloVisualEsperado();
     $timeout=max(5,min(90,(int)($cfg['ia_visual_timeout']??45)));
     $headers="Content-Type: application/json\r\nConnection: close\r\n";
     if($token!=='')$headers.="Authorization: Bearer ".$token."\r\n";
-    $ctx=stream_context_create(['http'=>['method'=>'POST','timeout'=>$timeout,'follow_location'=>0,'header'=>$headers,
-        'content'=>jsonIA(['imagen_base64'=>base64_encode($foto['data'])])]]);
-    // La fotografía solo se envía a un proceso de la misma máquina.
-    $raw=@file_get_contents('http://127.0.0.1:8092/clasificar-imagen',false,$ctx,0,65536);
-    if($raw===false)throw new RuntimeException('Servicio visual no disponible. Inicia ia_visual/servidor.py.');
+    $ctx=stream_context_create(['http'=>['method'=>'POST','timeout'=>$timeout,'follow_location'=>0,'max_redirects'=>0,'header'=>$headers,
+        'content'=>jsonIA(['imagen_base64'=>base64_encode($foto['data'])])],
+        'ssl'=>['verify_peer'=>true,'verify_peer_name'=>true,'allow_self_signed'=>false]]);
+    // Solo destino fijo del administrador; no se toma la URL de solicitudes del usuario.
+    $raw=@file_get_contents($dest['url'],false,$ctx,0,65536);
+    if($raw===false)throw new RuntimeException('Servicio visual no disponible.');
     $r=json_decode($raw,true,16,JSON_THROW_ON_ERROR);
     $labels=__DIR__.'/../ia_visual/etiquetas.json';
-    if(($r['version']??null)!=='smartcampus-clip-zeroshot-v1'||($r['model']??null)!=='openai/clip-vit-base-patch32'
-        ||($r['revision']??null)!=='3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268'
-        ||($r['image_sha256']??null)!==$foto['sha256']||($r['label_sha256']??null)!==hash_file('sha256',$labels)
-        ||!is_array($r['scores']??null))throw new RuntimeException('Respuesta visual inválida o versión incompatible.');
+    if(($r['version']??null)!==$esperado['version']||($r['model']??null)!==$esperado['id']
+        ||($r['revision']??null)!==$esperado['revision']||($r['image_sha256']??null)!==$foto['sha256']
+        ||($r['label_sha256']??null)!==hash_file('sha256',$labels)||!is_array($r['scores']??null))
+      throw new RuntimeException('Respuesta visual inválida o versión incompatible.');
     return ['scores'=>validarScores($r['scores'],$m),
-        'config'=>['servicio'=>$r['version'],'modelo'=>$r['model'],'revision'=>$r['revision']??null,
-            'etiquetas_sha256'=>$r['label_sha256'],'transformers'=>$r['transformers']??null,'dispositivo'=>$r['device']??null,
-            'enfoque'=>'zero-shot','transporte'=>'http_local','costo_api'=>0]];
+        'config'=>['servicio'=>$r['version'],'modelo'=>$r['model'],'revision'=>$r['revision'],
+            'etiquetas_sha256'=>$r['label_sha256'],'transformers'=>$r['transformers']??null,'sklearn'=>$r['sklearn']??null,
+            'dispositivo'=>$r['device']??null,'enfoque'=>$esperado['enfoque'],'transporte'=>$dest['transporte'],
+            'consentimiento_remoto'=>$dest['transporte']==='https_remoto'?$consentimientoRemoto:null,'costo_api'=>0]];
 }

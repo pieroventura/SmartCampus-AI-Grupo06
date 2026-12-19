@@ -1,17 +1,36 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/seguridad.php';
 const ESTADOS=['registrada','en_evaluacion','asignada','en_atencion','resuelta','cerrada'];
 const NIVELES=['baja','media','alta'];
 const REPORTANTES=['estudiante','docente','administrativo'];
 const GESTORES=['supervisor','administrador'];
 class Fallo extends RuntimeException {public function __construct(string $m,public int $status=422){parent::__construct($m);}}
-function config():array {static $c; return $c??=require (is_file(__DIR__.'/config.php')?__DIR__.'/config.php':__DIR__.'/config.ejemplo.php');}
+function config():array {
+ static $c;if($c!==null)return $c;
+ $defaults=require __DIR__.'/config.ejemplo.php';
+ $local=is_file(__DIR__.'/config.php')?require __DIR__.'/config.php':[];
+ if(!is_array($local))throw new RuntimeException('Configuración local inválida.');
+ return $c=array_replace($defaults,$local);
+}
 function iniciar():void {
  ini_set('display_errors','0'); ini_set('log_errors','1'); ini_set('session.use_strict_mode','1'); ini_set('session.use_only_cookies','1');
- session_set_cookie_params(['httponly'=>true,'samesite'=>'Lax','secure'=>!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off']); session_start();
+ session_name('SMARTCAMPUSSESSID');
+ $secure=esHttps()||!empty(config()['cookie_segura']);
+ session_set_cookie_params(['lifetime'=>0,'path'=>rutaCookieSesion(),'httponly'=>true,'samesite'=>'Lax','secure'=>$secure]);
+ session_start();$now=time();
+ if(!empty($_SESSION['usuario_id'])){
+   $idle=max(60,min(86400,(int)(config()['sesion_inactividad_seg']??1800)));
+   $max=max(60,min(86400,(int)(config()['sesion_maxima_seg']??43200)));
+   if($now-(int)($_SESSION['ultima_actividad']??$now)>$idle||$now-(int)($_SESSION['login_inicio']??$now)>$max){
+     $_SESSION=[];session_regenerate_id(true);
+   }else{$_SESSION['ultima_actividad']=$now;}
+ }
  date_default_timezone_set('America/Lima');
  header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: same-origin'); header('X-Frame-Options: DENY');
  header("Content-Security-Policy: default-src 'self'; img-src 'self' blob:; style-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+ header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+ if(esHttps())header('Strict-Transport-Security: max-age=31536000');
  header('Cache-Control: no-store');
 }
 function db():PDO {static $p; if($p)return $p; $c=config();
@@ -44,9 +63,19 @@ function historial(int $id,int $uid,?string $antes,string $despues,?string $come
 function auditoria(int $uid,string $accion,string $tabla,int $id,array $detalle=[]):void{q('INSERT INTO auditorias(usuario_id,accion,tabla,registro_id,detalle) VALUES(?,?,?,?,?)',[$uid,$accion,$tabla,$id,json_encode($detalle,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR)]);}
 function datosIncidencia():array{$titulo=texto('titulo',5,160);$desc=texto('descripcion',10,4000);$area=texto('area_afectada',3,120);$ub=idvalor(post('ubicacion_id'));$cat=idvalor(post('categoria_id'));$sub=post('subcategoria_id')===''?null:idvalor(post('subcategoria_id'));$urg=opcion(post('urgencia'),NIVELES);
  if(!one('SELECT id FROM ubicaciones WHERE id=?',[$ub])||!one('SELECT id FROM categorias WHERE id=?',[$cat])||($sub!==null&&!one('SELECT id FROM subcategorias WHERE id=? AND categoria_id=?',[$sub,$cat])))throw new Fallo('Ubicación, categoría o subcategoría inválida.');return [$ub,$cat,$sub,$titulo,$desc,$area,$urg];}
-function imagenValida(string $ruta,int $size):string{if($size<=0||$size>4*1024*1024)throw new Fallo('La foto debe pesar entre 1 byte y 4 MB.');$mime=(new finfo(FILEINFO_MIME_TYPE))->file($ruta);$dim=@getimagesize($ruta);if(!in_array($mime,['image/jpeg','image/png'],true)||!$dim||($dim['mime']??'')!==$mime||$dim[0]*$dim[1]>24000000)throw new Fallo('Adjunta una imagen JPG o PNG válida (máximo 24 megapíxeles).');return $mime;}
-function cargarFoto():?array{$f=$_FILES['foto']??null;if(!$f||($f['error']??null)===UPLOAD_ERR_NO_FILE)return null;if(!is_int($f['error']??null)||$f['error']!==UPLOAD_ERR_OK||!is_uploaded_file($f['tmp_name']))throw new Fallo('No se pudo recibir la foto. Comprueba su tamaño.');$mime=imagenValida($f['tmp_name'],(int)$f['size']);$n=bin2hex(random_bytes(20)).($mime==='image/png'?'.png':'.jpg');$dir=config()['storage'];if(!is_dir($dir)&&!mkdir($dir,0750,true))throw new Fallo('No se pudo preparar el almacenamiento.',500);$ruta=$dir.'/'.$n;if(!move_uploaded_file($f['tmp_name'],$ruta))throw new Fallo('No se pudo guardar la imagen.',500);return [$n,$mime,$ruta];}
-function borrarArchivo(string $n):void{if(preg_match('/^[a-f0-9]{32,40}\.(jpg|png)$/D',$n)){ $p=config()['storage'].'/'.$n;if(is_file($p)&&!unlink($p))error_log('No se pudo limpiar archivo de evidencia');}}
+function imagenValida(string $ruta,int $size):string{if($size<=0||$size>4*1024*1024||!is_file($ruta)||is_link($ruta))throw new Fallo('La foto debe pesar entre 1 byte y 4 MB.');$mime=(new finfo(FILEINFO_MIME_TYPE))->file($ruta);$dim=@getimagesize($ruta);if(!in_array($mime,['image/jpeg','image/png'],true)||!$dim||($dim['mime']??'')!==$mime||$dim[0]*$dim[1]>24000000)throw new Fallo('Adjunta una imagen JPG o PNG válida (máximo 24 megapíxeles).');return $mime;}
+function cargarFoto():?array{
+ $f=$_FILES['foto']??null;if(!$f||($f['error']??null)===UPLOAD_ERR_NO_FILE)return null;
+ if(!is_array($f)||!is_int($f['error']??null)||$f['error']!==UPLOAD_ERR_OK||!is_string($f['tmp_name']??null)||!is_uploaded_file($f['tmp_name']))
+    throw new Fallo('No se pudo recibir la foto. Comprueba su tamaño (máximo 4 MB).');
+ $size=filesize($f['tmp_name']);if($size===false)throw new Fallo('No se pudo leer la fotografía.');
+ $mime=imagenValida($f['tmp_name'],$size);$n=bin2hex(random_bytes(20)).($mime==='image/png'?'.png':'.jpg');
+ $dir=rtrim((string)config()['storage'],'/\\');
+ if(!is_dir($dir)&&!@mkdir($dir,0750,true)&&!is_dir($dir))throw new Fallo('No se pudo preparar el almacenamiento.',500);
+ $ruta=$dir.'/'.$n;if(!move_uploaded_file($f['tmp_name'],$ruta))throw new Fallo('No se pudo guardar la imagen.',500);
+ @chmod($ruta,0640);return [$n,$mime,$ruta];
+}
+function borrarArchivo(string $n):void{if(preg_match('/^[a-f0-9]{32,40}\.(jpg|png)$/D',$n)){ $p=config()['storage'].'/'.$n;if(is_file($p)&&!is_link($p)&&!unlink($p))error_log('No se pudo limpiar archivo de evidencia');}}
 function etiqueta(string $s):string{return ucfirst(str_replace('_',' ',$s));}
 function jsonRespuesta(array $v,int $status=200):never{http_response_code($status);header('Content-Type: application/json; charset=utf-8');echo json_encode($v,JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);exit;}
 function quiereJSON():bool{return str_contains($_SERVER['HTTP_ACCEPT']??'','application/json');}

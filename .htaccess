@@ -1,4 +1,10 @@
 Options -Indexes
-<FilesMatch "^\.">
+DirectoryIndex index.php
+<FilesMatch "(^\.|\.(sql|csv|jsonl|md|ini|log|env|cmd|ps1|sh|py|dot|puml|docx|pdf|zip|rar)$)">
   Require all denied
 </FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule (^|/)\. - [F,L]
+  RewriteRule ^(app|sql|storage|ia_visual|investigacion|tests|documentacion|despliegue|tools)(/|$) - [F,L,NC]
+</IfModule>

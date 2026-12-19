@@ -1,0 +1,15 @@
+# EJEMPLO: ajustar rutas y usuario de servicio sin privilegios.
+[Unit]
+Description=SmartCampus IA visual - CLIP
+After=network.target
+[Service]
+Type=simple
+User=smartcampus-vision
+WorkingDirectory=/opt/smartcampus
+EnvironmentFile=/etc/smartcampus/vision.env
+ExecStart=/opt/smartcampus/ia_visual/.venv/bin/python /opt/smartcampus/ia_visual/servidor.py --modelo clip --offline
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+[Install]
+WantedBy=multi-user.target
