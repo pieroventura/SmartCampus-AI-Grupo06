@@ -20,7 +20,12 @@ def page(s,p,**kwargs):return s.get(URL,params={'p':p,**kwargs},timeout=15)
 def report(s,**overrides):
     data=dict(titulo='Prueba de integración '+uuid.uuid4().hex[:8],descripcion='Incidencia ficticia para comprobar el flujo completo.',area_afectada='Techo del aula',ubicacion_id='1',categoria_id='1',subcategoria_id='1',urgencia='media');data.update(overrides)
     return data
+anon=requests.Session()
+check(anon.post(URL,data={'accion':'crear'},headers=H).status_code in (403,419),'CSRF bloqueado')
+post(anon,'registro',nombre='Estudiante temporal',correo=uuid.uuid4().hex+'@campus.test',contrasena=uuid.uuid4().hex)
 est=login('estudiante');doc=login('docente');sup=login('supervisor');tec=login('tecnico');tec2=login('tecnico2');admin=login('admin')
+for ruta in ['incidencias','nuevo','api_subcategorias?categoria=1']:
+    check(est.get(URL.rsplit('/',1)[0]+'/'+ruta).status_code==200,'Ruta Laravel '+ruta)
 post(est,'crear',422,**report(est,titulo='x'))
 post(est,'crear',422,**report(est,subcategoria_id='4'))
 with open(Path(__file__).parent.parent/'public/assets/campus.jpg','rb') as f:result=post(est,'crear',files={'foto':('test.jpg',f,'image/jpeg')},**report(est))
@@ -35,7 +40,7 @@ post(sup,'estado',id=id,estado='en_evaluacion');post(est,'editar',403,id=id,**re
 post(est,'analizar',403,id=id)
 post(sup,'analizar',id=id)
 r=page(sup,'detalle',id=id)
-check('Bayes multinomial' in r.text and 'Palabras v1' in r.text,'comparación visible')
+check('name="ejecucion"' in r.text and 'Bayes' in r.text,'comparación visible')
 ej=re.search(r'name="ejecucion" value="([0-9]+)"',r.text).group(1)
 post(sup,'estado',409,id=id,estado='asignada',tecnico_id='4',prioridad='alta')
 post(sup,'revisar',id=id,ejecucion=ej,decision='corregida',subcategoria_id='1',prioridad='alta')

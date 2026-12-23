@@ -23,13 +23,12 @@
 | evaluar_experimento.py | Entrenamiento, evaluación, selección de pesos, trazas y gráficos |
 | resultados/ | Resultados preliminares observados, métricas y gráficos |
 | resultados_clip/ | Se crea cuando se ejecuta el CLIP real |
-| Informe_experimental_B.md | Metodología, resultados y limitaciones |
 | diagnostico/ | Instrumento de encuesta y plantilla sin respuestas |
 | paridad_php.php / comprobar_paridad.py | Verificación de coincidencia del modelo PHP con la evaluación Python |
 
 ## Ver la evidencia sin repetir las pruebas
 
-Abre resultados/metricas_prueba.csv en Excel (delimitador punto y coma) y resultados/graficos/. Consulta Informe_experimental_B.md para las interpretaciones.
+Abre resultados/metricas_prueba.csv en Excel (delimitador punto y coma) y resultados/graficos/. Consulta el artículo científico de la carpeta 06_Investigacion.
 No vuelvas a generar el dataset si deseas conservar exactamente los hashes originales.
 La regeneración necesita las mismas versiones de Pillow/NumPy y puede cambiar los bytes entre plataformas (la semilla y los escenarios son reproducibles).
 

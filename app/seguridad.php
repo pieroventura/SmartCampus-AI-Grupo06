@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Si hay un proxy confiable, configurarlo en el servidor web para que REMOTE_ADDR sea correcto.
  */
 function controlarIntentoAcceso(string $correo):void {
-    $dir=rtrim((string)config()['storage'],'/\\').'/.seguridad';
+    $dir=rtrim((string)config('campus')['storage'],'/\\').'/.seguridad';
     if(!is_dir($dir)&&!@mkdir($dir,0700,true)&&!is_dir($dir))
         throw new Fallo('No se pudo iniciar el control de acceso. Contacta al administrador.',503);
     $ip=(string)($_SERVER['REMOTE_ADDR']??'desconocida');
@@ -35,15 +35,6 @@ function esHttps():bool {
     return !empty($_SERVER['HTTPS'])&&strtolower((string)$_SERVER['HTTPS'])!=='off';
 }
 function cerrarSesionSegura():void {
-    $_SESSION=[];
-    if(session_status()===PHP_SESSION_ACTIVE){
-        $p=session_get_cookie_params();
-        setcookie(session_name(),'', ['expires'=>time()-3600,'path'=>$p['path']?:'/',
-            'secure'=>$p['secure'],'httponly'=>true,'samesite'=>'Lax']);
-        session_destroy();
-    }
-}
-function rutaCookieSesion():string {
-    $dir=str_replace('\\','/',dirname((string)($_SERVER['SCRIPT_NAME']??'/index.php')));
-    return $dir==='/'||$dir==='.'?'/':rtrim($dir,'/').'/';
+    session()->invalidate();
+    session()->regenerateToken();
 }

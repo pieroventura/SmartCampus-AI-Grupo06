@@ -1,67 +1,32 @@
-# SmartCampus AI — Grupo 06 — Unidad III, partes A, B y C
+# SmartCampus AI · Universidad Nacional del Santa · Grupo 06
+## Instalación local en Windows
+Usa PHP 8.2 o superior con PDO MySQL, mbstring, OpenSSL, fileinfo, XML, ctype y tokenizer. Activa MySQL en XAMPP. En php.ini establece upload_max_filesize=5M y post_max_size=10M para admitir fotos de hasta 4 MB. El ZIP incluye vendor y composer.lock. Para una copia de Git, ejecuta composer install con Composer 2.
 
-Proyecto de Aplicaciones Distribuidas I. Aplicación PHP + MySQL/MariaDB de registro, seguimiento, asignación, atención y cierre de incidencias de campus. Conserva el diseño y arquitectura del ZIP A+B (sin Laravel por la indicación previa del proyecto).
+1. Descomprime el proyecto fuera de htdocs, por ejemplo en C:\Campus. Entra en la carpeta que contiene artisan.
+2. Si ya tienes la base U3, conserva su nombre y contenido. Para ver fotos anteriores, apunta SMARTCAMPUS_STORAGE en .env al directorio privado anterior, por ejemplo "C:/CampusAnterior/storage". Si solo tienes U2, respalda la base y las fotos y revisa sql/migracion_u3_ia.sql en una copia antes de actualizar. Es el script original.
+3. Para una instalación nueva, importa sql/smartcampus_ai_avance3.sql en phpMyAdmin una sola vez si no existe smartcampus_ai_avance2. Alternativa para una base vacía de otro nombre: selecciona esa base, importa esquema_u3.sql y después datos_demostracion.sql. Nunca importes ambos procedimientos sobre la misma base. No se requiere artisan migrate.
+4. Abre iniciar.cmd o ejecuta en PowerShell, solo en el primer inicio:
+   
+       Copy-Item .env.example .env
+       php artisan key:generate
+       notepad .env
 
-## Entrega y navegación
+   Ajusta DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME y DB_PASSWORD. Después ejecuta php artisan serve y abre http://127.0.0.1:8000. Conserva APP_KEY para futuros inicios. Si PHP no está en PATH, agrega C:\xampp\php a la variable PATH.
+5. Para la comparación visual abre otra terminal en la misma carpeta con Python 3.11 o 3.12. La primera instalación requiere internet.
 
-- **A – IA:** Bayes multinomial real (texto), reglas como línea base y CLIP zero-shot para visión; fusión tardía de scores y revisión humana. CLIP es el modo visual predeterminado y depende de pesos/dependencias reales.
-- **B – investigación:** 300 pares sintéticos, 210/45/45 para entrenamiento/validación/prueba; Bayes v2 entrenado con 210 textos, comparador de visión auxiliar real LogReg + HOG y fusión experimental, resultados y scripts originales en `investigacion/`. No atribuir los resultados de visión auxiliar a CLIP.
-- **C – aplicación, pruebas, seguridad y despliegue:** SQL corregido, migración no destructiva repetible, controles adicionales de seguridad, guía de instalación, ERD y diccionario, API documentada, pruebas HTTP–SQL reales y repositorio local transportable. El modo visual auxiliar está explícitamente disponible para verificar integración con B, sin reemplazo automático de CLIP.
-- **D no incluido:** informe técnico final, manual ilustrado de usuario completo, artículo/manuscrito, presentación y sustentación formal corresponden al siguiente trabajo.
+       py -m venv .venv
+       .\.venv\Scripts\python.exe -m pip install -r investigacion/requirements.txt
+       .\.venv\Scripts\python.exe ia_visual/servidor.py --modelo auxiliar
 
-## Comenzar
+   Espera el mensaje de servicio listo en 8092. Bayes y las reglas funcionan en PHP. La imagen y la fusión requieren el servicio Python. El modo auxiliar usa regresión logística y las ilustraciones sintéticas del estudio. No se incluyen pesos de CLIP.
 
-1. Lee [GUIA_DESPLIEGUE.md](despliegue/GUIA_DESPLIEGUE.md), que cubre FileZilla + URL del docente, XAMPP local, instalación de prueba, Python, variables, respaldo y recuperación.
-2. Si la BD ya existe (U2/U3), **primero respaldo** y solicitar al administrador la migración `sql/migracion_u3_ia.sql`. No ejecutar instalación completa sobre una BD existente. Conservar `app/config.php` privado y fotos de storage.
-3. Para una BD nueva de demostración, importar `sql/smartcampus_ai_avance3.sql` en MySQL/MariaDB. Para una BD vacía con nombre ya asignado, usar `sql/esquema_u3.sql` y un único seed: `datos_demostracion.sql` o `datos_catalogo.sql`.
-4. Configurar PHP, PDO MySQL, fileinfo, OpenSSL, session, JSON. Configuración de ejemplo en `app/config.ejemplo.php`; archivo privado `app/config.php` excluido de Git. Para probar CLI `php tools/verificar_instalacion.php`.
-5. Abrir URL de servidor con DocumentRoot apuntando a `public/`. Para prueba local rápida: `php -d upload_max_filesize=4M -d post_max_size=8M -S 127.0.0.1:8000 -t public`; navegar a http://127.0.0.1:8000/. No utilizar el servidor integrado PHP en producción. La guía explica alternativa para hosting compartido seguro.
-6. Para visión CLIP, instalar `ia_visual/requirements.txt`, preparar pesos con `python ia_visual/servidor.py --modelo clip --descargar` e iniciar con `--modelo clip --offline`. Si se requiere el modo auxiliar etiquetado, instalar requisitos B e iniciar con `--modelo auxiliar`, configurar también PHP en modo auxiliar. La visión no se ejecutará sin el servicio; la comparación registra errores, sin fingir resultados.
+## Demostración
+Solo para la base de demostración, usa Campus12345 con estudiante@campus.test, supervisor@campus.test, tecnico@campus.test o admin@campus.test. No uses esas cuentas en un servidor público. Registra una incidencia con una imagen de investigacion/dataset/imagenes. Como supervisor pásala a evaluación, compara los métodos y revisa el resultado. Asigna un técnico y confirma la prioridad. El técnico inicia la atención y guarda la solución. El supervisor cierra el caso. El autor consulta el historial.
 
-### Cuentas de demostración
+## Arquitectura y pruebas
+Laravel 12 inicia en public/index.php. routes/web.php dirige las solicitudes a CampusController. Los diez modelos están en app/Models. Eloquent interviene en la sesión, los catálogos y las incidencias. Las operaciones transaccionales y de informes conservan consultas preparadas PDO sobre la conexión de Laravel. app/acciones.php reúne las reglas del negocio. resources/views contiene las plantillas Blade y app/vistas.php conserva ayudantes de presentación. Se mantienen enlaces index.php?p=... para compatibilidad. La sesión y la caché se guardan en archivos. Las variables de la IA están en config/campus.php.
 
-Solo en BD local/demo creada a partir del seed. Contraseña demo común: `Campus12345`.
+Ejecuta php artisan route:list y php tests/unitarias.php. Con la web y el servicio visual en ejecución, en una base descartable con datos demo, instala requests con pip y ejecuta python tests/integracion.py. Esta prueba crea registros y modifica datos de demostración. Si repites inmediatamente, respeta el límite de acceso y espera un minuto. Para repetir las métricas desde las predicciones guardadas ejecuta python ../../04_Evidencias/verificar_metricas_D.py investigacion desde esta carpeta. Para repetir el entrenamiento consulta investigacion/README.md.
 
-| Perfil | Correo |
-|---|---|
-| Estudiante | estudiante@campus.test |
-| Docente | docente@campus.test |
-| Administrativo | administrativo@campus.test |
-| Técnico | tecnico@campus.test |
-| Segundo técnico | tecnico2@campus.test |
-| Supervisor | supervisor@campus.test |
-| Administrador | admin@campus.test |
-
-**No utilizar estas cuentas en producción.** No se incluyen credenciales del docente, configuración privada, pesos CLIP, tokens ni fotografías particulares.
-
-## Tecnologías y modelos
-
-- PHP 8.1+, PDO MySQL con consultas preparadas, Apache 2.4, MySQL 8.0.16+ o MariaDB 10.6+.
-- Python 3.11 recomendado; servicio CLIP mediante PyTorch/Transformers, Hugging Face `openai/clip-vit-base-patch32` revisión fija `3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`, etiquetas en inglés, inferencia local. Preparación del modelo requiere internet o caché; las fotos no se envían al proveedor de pesos.
-- Texto: Bayes multinomial v2 con 15 subcategorías y 3 prioridades. Opcionalmente servicio real HTTP local 8091. Reglas v1 comparativas.
-- Fusión ponderada (peso inicial texto=0.5; imagen=0.5): distribución por tarea; propuesta revisable por gestor. No garantía de validez en datos reales, ni equivalencia entre modelos.
-- Visión auxiliar explícita: LogReg + HOG/píxeles, 210 imágenes sintéticas, documentación B. No sustituye el modelo CLIP ni su evaluación.
-- No se necesita clave API de OpenAI, Gemini ni IA comercial. Token de servicio visual administrado opcional local, obligatorio remoto.
-
-## Documentación técnica de C
-
-| Archivo/carpeta | Contenido |
-|---|---|
-| `documentacion/C_Pruebas/LEEME.md` | procedimiento, entorno, evidencia real y alcance |
-| `documentacion/C_Pruebas/ejecucion_real/` | CP, SQL, HTML, salidas de test, trazas de modelos y logs |
-| `documentacion/BD/` | ERD DOT, SVG, PNG; diccionario CSV, relaciones e integridad |
-| `documentacion/API_y_seguridad.md` | arquitectura, rutas, HTTP JSON, permisos, privacidad y seguridad |
-| `despliegue/` | instalación, actualización, variables, servicios y ejemplos HTTPS |
-| `tools/` | preflight CLI, alta admin inicial y generador de ERD/diccionario |
-| `tests/` | pruebas unitarias, integración, seguridad, suite CP, capturas reales opcionales |
-| `sql/` | SQL limpio, seeds separados, migración, verificación |
-| `investigacion/` | investigación B y reproducibilidad de métricas |
-| `documentacion/repositorio/` | bundle Git y guía de publicación |
-
-## Resultados y límites de C
-
-La suite se ejecutó en PHP 8.4.28 y MariaDB 11.8.9, con HTTP real, storage privado y base de prueba independiente. CP-01 a CP-15 conformes, CP-16-AUX conforme, cinco SEG conformes. CP-16-CLIP pendiente. Además: 26 unitarias PHP, 8 técnicas de fusión, 8 validaciones Python visuales, 10 pruebas política de destino y 270 predicciones PHP/Python coincidentes. No se probó Oracle MySQL exacto, HTTPS externo vivo o URL del profesor; completar demostración autorizada y despliegue. No se inventaron datos reales, encuestas ni métricas CLIP. La guía incluye los pasos pendientes y no presenta una auditoría de seguridad exhaustiva.
-
-## Versionado
-
-El repositorio Git portable conserva el snapshot del ZIP A+B como baseline y el avance C. No se afirma que se haya publicado a un remoto. Restaurar y publicar de forma autorizada siguiendo la guía del repositorio. No subir los secretos o configuraciones locales, datos de alumnos ni almacenamiento privado.
+## Servidor
+Publica solo public/ como raíz web. Mantén .env y storage privados, concede escritura a storage y bootstrap/cache y usa APP_ENV=production, APP_DEBUG=false, APP_URL con HTTPS y SESSION_SECURE_COOKIE=true. Mantén el servicio visual local o privado. No compartas claves ni adjuntes tu .env. Configura las credenciales reales fuera del repositorio.

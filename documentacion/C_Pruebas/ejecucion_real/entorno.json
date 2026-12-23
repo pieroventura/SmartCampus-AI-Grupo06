@@ -1,9 +1,0 @@
-{
-  "motor": "11.8.9-MariaDB-0+deb13u1 from Debian",
-  "php": "8.4.28",
-  "base": "smartcampus_prueba_c",
-  "url_prueba": "http://127.0.0.1:8000/index.php",
-  "modo_visual": "auxiliar",
-  "inicio": "2026-12-19 10:55:19 -0500",
-  "fin": "2026-12-19 10:55:41 -0500"
-}

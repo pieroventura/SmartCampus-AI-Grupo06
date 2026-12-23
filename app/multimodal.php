@@ -61,7 +61,7 @@ function evidenciaParaIA(int $id,?int $evidenciaId):?array {
     if(!$f)return null;
     $n=$f['ruta_archivo'];
     if(!preg_match('/^[a-f0-9]{32,40}\.(jpg|png)$/D',$n))throw new RuntimeException('Referencia de archivo no válida.');
-    $ruta=config()['storage'].'/'.$n;
+    $ruta=config('campus')['storage'].'/'.$n;
     if(!is_file($ruta)||is_link($ruta))throw new RuntimeException('Evidencia no disponible.');
     $size=filesize($ruta);
     if($size===false||imagenValida($ruta,$size)!==$f['tipo_archivo'])throw new RuntimeException('Evidencia inválida.');
@@ -70,7 +70,7 @@ function evidenciaParaIA(int $id,?int $evidenciaId):?array {
     return ['id'=>(int)$f['id'],'tipo'=>$f['tipo_archivo'],'sha256'=>hash('sha256',$data),'data'=>$data];
 }
 function modeloVisualEsperado():array {
-    $modo=(string)(config()['ia_visual_modelo']??'clip');
+    $modo=(string)(config('campus')['ia_visual_modelo']??'clip');
     if($modo==='clip')return ['id'=>'openai/clip-vit-base-patch32','version'=>'smartcampus-clip-zeroshot-v1',
         'revision'=>'3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268','nombre'=>'CLIP ViT-B/32 zero-shot v1','fusion'=>'CLIP','enfoque'=>'zero-shot'];
     if($modo==='auxiliar'){
@@ -91,7 +91,7 @@ function destinoVision(string $url,string $token,bool $permitirRemoto):array {
     return ['url'=>$url,'transporte'=>'https_remoto'];
 }
 function consultarVision(array $m,array $foto,bool $consentimientoRemoto=false):array {
-    $cfg=config();$token=(string)($cfg['ia_visual_token']??'');
+    $cfg=config('campus');$token=(string)($cfg['ia_visual_token']??'');
     $dest=destinoVision((string)($cfg['ia_visual_url']??'http://127.0.0.1:8092/clasificar-imagen'),$token,!empty($cfg['ia_visual_remota_autorizada']));
     if($dest['transporte']!=='http_local'&&!$consentimientoRemoto)throw new RuntimeException('No se autorizó el envío de la foto al servicio remoto.');
     $esperado=modeloVisualEsperado();

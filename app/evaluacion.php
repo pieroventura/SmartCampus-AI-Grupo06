@@ -49,7 +49,7 @@ function evaluarReporte(array $u,string $accion):never {
             try{$m=entrenar();$salida=sugerir($m,$texto,'reglas');}catch(Throwable $e){$err='No se pudo ejecutar el diccionario de reglas.';}
             registrarIA($id,$lote,'reglas','Palabras v1',$entrada,$salida,$cfgBase,msIA($inicio),$err);
             $inicio=hrtime(true);$salida=null;$err=null;
-            $http=(bool)(config()['ia_http']??false);
+            $http=(bool)(config('campus')['ia_http']??false);
             try{
                 $m??=entrenar();$scoresTexto=distribucionesTexto($m,$texto);
                 $salida=$http?consultarModelo($m,$texto):sugerir($m,$texto,'ia');
@@ -73,7 +73,7 @@ function evaluarReporte(array $u,string $accion):never {
             registrarIA($id,$lote,'imagen',$modeloVision['nombre'],$entradaFoto,$salida,
                 $cfgBase+$cfgVision+['modelo'=>$modeloVision['id'],'enfoque'=>$modeloVision['enfoque']],$msVision,$err);
             // Fusión tardía: mezcla las dos distribuciones normalizadas por tarea.
-            $inicio=hrtime(true);$salida=null;$err=null;$peso=(float)(config()['ia_peso_texto']??0.5);
+            $inicio=hrtime(true);$salida=null;$err=null;$peso=(float)(config('campus')['ia_peso_texto']??0.5);
             try{
                 if($scoresTexto===null||$scoresVision===null)throw new RuntimeException('Modalidad faltante.');
                 $salida=prediccionScores($m,fusionarScores($scoresTexto,$scoresVision,$peso));$resultados++;
@@ -123,7 +123,7 @@ function bloqueAnalisis(array $i):void {
     ?>
     <section class="card spaced">
     <h2>Clasificación inteligente de la incidencia</h2>
-    <?php if((config()['ia_visual_modelo']??'clip')==='auxiliar'):?><p class="ia-error">Modo experimental auxiliar (Regresión logística entrenada con ilustraciones sintéticas). No es CLIP ni debe utilizarse para decisiones reales.</p><?php endif;?>
+    <?php if((config('campus')['ia_visual_modelo']??'clip')==='auxiliar'):?><p class="ia-error">Modo experimental auxiliar (Regresión logística entrenada con ilustraciones sintéticas). No es CLIP ni debe utilizarse para decisiones reales.</p><?php endif;?>
     <p class="muted">Compara texto, fotografía y su combinación. Las sugerencias son experimentales; la prioridad real debe confirmarse considerando el impacto y el contexto.</p>
     <?php if($filas):?>
     <div class="ia-resultados">
@@ -161,7 +161,7 @@ function bloqueAnalisis(array $i):void {
         <?php if($fotos):?><label>Fotografía para comparar<select name="evidencia_id">
             <?php foreach($fotos as $f):?><option value="<?=(int)$f['id']?>">Evidencia #<?=(int)$f['id']?> · <?=e($f['fecha_creacion'])?></option><?php endforeach;?>
         </select></label><?php else:?><p class="muted">Sin fotografía: solo se ejecutan las condiciones de texto.</p><?php endif;?>
-        <?php if(!empty(config()['ia_visual_remota_autorizada'])&&(config()['ia_visual_url']??'')!=='http://127.0.0.1:8092/clasificar-imagen'):?>
+        <?php if(!empty(config('campus')['ia_visual_remota_autorizada'])&&(config('campus')['ia_visual_url']??'')!=='http://127.0.0.1:8092/clasificar-imagen'):?>
         <label><input type="checkbox" name="consentimiento_imagen" value="1"> Confirmo que la evidencia está autorizada para procesarse en el servicio externo configurado.</label>
         <?php endif;?>
         <button class="btn"><?=$filas?'Volver a comparar':'Comparar reglas e IA'?></button>

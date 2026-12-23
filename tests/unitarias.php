@@ -1,4 +1,5 @@
 <?php
+require __DIR__.'/../vendor/autoload.php';
 require __DIR__.'/../app/funciones.php';
 $ok=0;$fail=0;
 function prueba(string $nombre,callable $f):void{global $ok,$fail;try{if(!$f())throw new Exception('resultado incorrecto');echo "OK | $nombre\n";$ok++;}catch(Throwable $e){echo "FALLO | $nombre | ".$e->getMessage()."\n";$fail++;}}
@@ -22,8 +23,6 @@ prueba('U15: ID cero rechazado',fn()=>rechaza(fn()=>idvalor('0')));
 prueba('U16: enum inválido rechazado',fn()=>rechaza(fn()=>opcion('urgente',NIVELES)));
 prueba('U17: escape XSS',fn()=>e('<script>alert(1)</script>')==='&lt;script&gt;alert(1)&lt;/script&gt;');
 prueba('U18: longitud Unicode',fn()=>len('áéí')===3);
-prueba('U19: token CSRF incorrecto rechazado',function(){$_SESSION=['csrf'=>'abc'];$_POST=['csrf'=>'xyz'];return rechaza(fn()=>verificarToken(),403);});
-prueba('U20: token CSRF válido aceptado',function(){$_SESSION=['csrf'=>'abc'];$_POST=['csrf'=>'abc'];verificarToken();return true;});
 prueba('U21: JPEG real aceptado',fn()=>imagenValida(__DIR__.'/../public/assets/campus.jpg',filesize(__DIR__.'/../public/assets/campus.jpg'))==='image/jpeg');
 prueba('U22: archivo no gráfico rechazado',fn()=>rechaza(fn()=>imagenValida(__FILE__,filesize(__FILE__))));
 prueba('U23: foto superior a 4 MB rechazada',fn()=>rechaza(fn()=>imagenValida(__DIR__.'/../public/assets/campus.jpg',4194305)));
