@@ -1,0 +1,4 @@
+Presentación editable (15 diapositivas y notas):
+https://chatgpt.com/space/page_5628b2d069848191a6bd24ccf38cb6dc
+Abrir desde la cuenta de ChatGPT que recibió la entrega. Se puede exportar en formato PowerPoint desde la interfaz si se ofrece esa opción. El PDF incluido es el respaldo visual de las 15 diapositivas renderizadas, no un PPTX editable.
+El guion incluye SQL de demostración, pasos, tiempos y preguntas frecuentes.

@@ -1,0 +1,9 @@
+OK | Clases textuales completas
+OK | Distribuciones normalizadas
+OK | Validación acepta distribuciones completas
+OK | Fusión preserva suma uno
+OK | Empate produce abstención
+OK | Peso uno conserva texto
+OK | Rechaza clases incompletas
+OK | Rechaza peso inválido
+Total: 8 pruebas técnicas.

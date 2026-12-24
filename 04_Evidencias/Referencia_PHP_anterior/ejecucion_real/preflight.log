@@ -1,0 +1,26 @@
+OK | PHP 8.4.28 (>=8.1)
+OK | Extensión pdo_mysql
+OK | Extensión fileinfo
+OK | Extensión session
+OK | Extensión openssl
+OK | Extensión json
+OK | allow_url_fopen para IA HTTP
+Motor SQL: 11.8.9-MariaDB-0+deb13u1 from Debian
+OK | Tabla InnoDB: roles
+OK | Tabla InnoDB: usuarios
+OK | Tabla InnoDB: ubicaciones
+OK | Tabla InnoDB: categorias
+OK | Tabla InnoDB: subcategorias
+OK | Tabla InnoDB: incidencias
+OK | Tabla InnoDB: evidencias
+OK | Tabla InnoDB: clasificaciones
+OK | Tabla InnoDB: historial_estados
+OK | Tabla InnoDB: auditorias
+OK | clasificaciones.modalidad
+OK | clasificaciones.lote
+OK | Índice lote IA correcto
+OK | Seis roles
+OK | Catálogo de subcategorías
+OK | Almacenamiento existente y escribible
+Visión configurada: Visión auxiliar LogReg (sintética) / http_local (sin contactar servicio)
+Comprobación local conforme; no sustituye pruebas de HTTP/IA.

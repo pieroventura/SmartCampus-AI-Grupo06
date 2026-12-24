@@ -1,0 +1,3 @@
+5bd5b7a Integrar Laravel 12, Blade y Eloquent sobre el esquema U3 y comprobar el flujo HTTP
+ad720d8 Unidad III C: integración SQL/HTTP, seguridad, pruebas reales y despliegue
+2c678e0 Baseline: snapshot del ZIP Grupo 06 U3 Partes A y B

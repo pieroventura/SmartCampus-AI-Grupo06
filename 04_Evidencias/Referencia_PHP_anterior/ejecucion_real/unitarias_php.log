@@ -1,0 +1,27 @@
+OK | U01: dueño puede consultar
+OK | U02: otro estudiante no puede consultar
+OK | U03: técnico asignado puede consultar
+OK | U04: técnico distinto no puede consultar
+OK | U05: supervisor puede consultar
+OK | U06: edición propia registrada
+OK | U07: edición después de evaluar prohibida
+OK | U08: las cinco transiciones autorizadas
+OK | U09: estudiante no puede cambiar estado
+OK | U10: técnico no puede cerrar
+OK | U11: estado cerrado no admite transición
+OK | U12: rol no autorizado devuelve 403
+OK | U13: sin sesión devuelve 401
+OK | U14: ID no numérico rechazado
+OK | U15: ID cero rechazado
+OK | U16: enum inválido rechazado
+OK | U17: escape XSS
+OK | U18: longitud Unicode
+OK | U19: token CSRF incorrecto rechazado
+OK | U20: token CSRF válido aceptado
+OK | U21: JPEG real aceptado
+OK | U22: archivo no gráfico rechazado
+OK | U23: foto superior a 4 MB rechazada
+OK | U24: contraseña seed bcrypt válida
+OK | U25: contraseña incorrecta rechazada
+OK | U26: texto corto rechazado
+Total: 26 correctas, 0 fallidas

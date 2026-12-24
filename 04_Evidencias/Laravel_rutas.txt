@@ -1,0 +1,30 @@
+
+  GET|HEAD  / .............................. inicio › CampusController@mostrar
+  POST      / ............................ acciones › CampusController@guardar
+  GET|HEAD  acceso ......................... acceso › CampusController@mostrar
+  POST      acceso .................................. CampusController@guardar
+  GET|HEAD  admin ........................... admin › CampusController@mostrar
+  POST      admin ................................... CampusController@guardar
+  GET|HEAD  api_subcategorias ... api_subcategorias › CampusController@mostrar
+  POST      api_subcategorias ....................... CampusController@guardar
+  GET|HEAD  detalle ....................... detalle › CampusController@mostrar
+  POST      detalle ................................. CampusController@guardar
+  GET|HEAD  editar ......................... editar › CampusController@mostrar
+  POST      editar .................................. CampusController@guardar
+  GET|HEAD  estadisticas ............. estadisticas › CampusController@mostrar
+  POST      estadisticas ............................ CampusController@guardar
+  GET|HEAD  evidencia ................... evidencia › CampusController@mostrar
+  POST      evidencia ............................... CampusController@guardar
+  GET|HEAD  incidencias ............... incidencias › CampusController@mostrar
+  POST      incidencias ............................. CampusController@guardar
+  GET|HEAD  index.php ............................... CampusController@mostrar
+  POST      index.php ............................... CampusController@guardar
+  GET|HEAD  nuevo ........................... nuevo › CampusController@mostrar
+  POST      nuevo ................................... CampusController@guardar
+  GET|HEAD  registro ..................... registro › CampusController@mostrar
+  POST      registro ................................ CampusController@guardar
+  GET|HEAD  storage/{path} storage.local › vendor/laravel/framework/src/Illum…
+  PUT       storage/{path} storage.local.upload › vendor/laravel/framework/sr…
+
+                                                           Showing [26] routes
+

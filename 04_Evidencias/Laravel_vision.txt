@@ -1,0 +1,3 @@
+Cargando visión auxiliar sintética LogReg (no CLIP)...
+Servicio visual listo: http://127.0.0.1:8092 (cpu)
+Visión: POST /clasificar-imagen 200

@@ -1,0 +1,6 @@
+SmartCampus AI | Grupo 06 | Unidad III | Laravel 12
+Abre 02_Codigo_Fuente/SmartCampus_Laravel/README.md antes de iniciar. En Windows usa iniciar.cmd tras configurar MySQL. Las dependencias PHP están incluidas. Para la imagen y la fusión inicia también el servicio Python según el manual.
+No se cambió el esquema de la base U3. No vuelvas a importar el SQL si ya tienes U3.
+04_Evidencias/Laravel_* contiene las verificaciones nuevas con PHP 8.4.28, MariaDB 11.8.9 local y el modelo auxiliar. Referencia_PHP_anterior corresponde a otra versión. Los registros de pruebas se crearon en una base temporal y no forman parte de los datos demo.
+05_Documentacion incluye el manual técnico vigente y el historial. Para recuperar Git ejecuta git clone 05_Documentacion/SmartCampus_Laravel.bundle CampusGit y luego composer install dentro de CampusGit. Publicación remota pendiente.
+El manual de usuario, el artículo, la presentación y el guion se conservan como originales. Actualizar las referencias a PHP sin framework y a la instalación anterior antes de sustentar. El dataset, scripts y resultados están dentro del código en investigacion/. El informe técnico final se entrega por separado y se excluyó de este paquete.

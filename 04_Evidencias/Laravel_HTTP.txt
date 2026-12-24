@@ -1,0 +1,49 @@
+OK | CSRF bloqueado
+OK | registro → 200: {"ok":true,"mensaje":"\u00a1Cuenta creada! Ya puedes entrar.","redirect":"index.php?p=acceso"}
+OK | acceso → 200: {"ok":true,"mensaje":"\u00a1Qu\u00e9 bueno verte de nuevo!","redirect":"index.php?p=incidencias"}
+OK | acceso → 200: {"ok":true,"mensaje":"\u00a1Qu\u00e9 bueno verte de nuevo!","redirect":"index.php?p=incidencias"}
+OK | acceso → 200: {"ok":true,"mensaje":"\u00a1Qu\u00e9 bueno verte de nuevo!","redirect":"index.php?p=incidencias"}
+OK | acceso → 200: {"ok":true,"mensaje":"\u00a1Qu\u00e9 bueno verte de nuevo!","redirect":"index.php?p=incidencias"}
+OK | acceso → 200: {"ok":true,"mensaje":"\u00a1Qu\u00e9 bueno verte de nuevo!","redirect":"index.php?p=incidencias"}
+OK | acceso → 200: {"ok":true,"mensaje":"\u00a1Qu\u00e9 bueno verte de nuevo!","redirect":"index.php?p=incidencias"}
+OK | Ruta Laravel incidencias
+OK | Ruta Laravel nuevo
+OK | Ruta Laravel api_subcategorias?categoria=1
+OK | crear → 422: {"ok":false,"mensaje":"Revisa titulo (5 a 160 caracteres)."}
+OK | crear → 422: {"ok":false,"mensaje":"Ubicaci\u00f3n, categor\u00eda o subcategor\u00eda inv\u00e1lida."}
+OK | crear → 200: {"ok":true,"mensaje":"\u00a1Reporte enviado! Puedes seguir su estado.","redirect":"index.php?p=detalle&id=6"}
+OK | reporte persistido visible
+OK | evidencia protegida del propietario
+OK | otro reportante rechazado
+OK | evidencia ajena rechazada
+OK | editar → 200: {"ok":true,"mensaje":"Reporte actualizado.","redirect":"index.php?p=detalle&id=6"}
+OK | estado → 409: {"ok":false,"mensaje":"El estado cambi\u00f3 o la transici\u00f3n no est\u00e1 permitida."}
+OK | estado → 200: {"ok":true,"mensaje":"Estado actualizado.","redirect":"index.php?p=detalle&id=6"}
+OK | editar → 403: {"ok":false,"mensaje":"Solo puedes editar reportes propios registrados."}
+OK | analizar → 403: {"ok":false,"mensaje":"No tienes permiso para esta acci\u00f3n."}
+OK | analizar → 200: {"ok":true,"mensaje":"Comparaci\u00f3n de cuatro m\u00e9todos lista. Revisa las sugerencias.","redirect":"index.php?p=de
+OK | comparación visible
+OK | estado → 409: {"ok":false,"mensaje":"Revisa o descarta la propuesta antes de asignar."}
+OK | revisar → 200: {"ok":true,"mensaje":"Revisi\u00f3n registrada.","redirect":"index.php?p=detalle&id=6"}
+OK | revisar → 409: {"ok":false,"mensaje":"La comparaci\u00f3n ya fue revisada."}
+OK | revisión guardada
+OK | estado → 200: {"ok":true,"mensaje":"Estado actualizado.","redirect":"index.php?p=detalle&id=6"}
+OK | técnico no asignado rechazado
+OK | estado → 200: {"ok":true,"mensaje":"Estado actualizado.","redirect":"index.php?p=detalle&id=6"}
+OK | estado → 422: {"ok":false,"mensaje":"Revisa solucion (10 a 4000 caracteres)."}
+OK | estado → 200: {"ok":true,"mensaje":"Estado actualizado.","redirect":"index.php?p=detalle&id=6"}
+OK | estado → 200: {"ok":true,"mensaje":"Estado actualizado.","redirect":"index.php?p=detalle&id=6"}
+OK | salir → 200: {"ok":true,"mensaje":"Sesi\u00f3n cerrada.","redirect":"index.php"}
+OK | acceso → 200: {"ok":true,"mensaje":"\u00a1Qu\u00e9 bueno verte de nuevo!","redirect":"index.php?p=incidencias"}
+OK | avisos tras el nuevo ingreso
+OK | cierre y solución persistidos
+OK | seis eventos de historial
+OK | crear → 200: {"ok":true,"mensaje":"\u00a1Reporte enviado! Puedes seguir su estado.","redirect":"index.php?p=detalle&id=7"}
+OK | eliminar → 200: {"ok":true,"mensaje":"Reporte eliminado.","redirect":"index.php?p=incidencias"}
+OK | eliminación registrada
+OK | catalogo → 403: {"ok":false,"mensaje":"No tienes permiso para esta acci\u00f3n."}
+OK | catalogo → 200: {"ok":true,"mensaje":"Cat\u00e1logo actualizado.","redirect":"index.php?p=admin#ubicaciones"}
+OK | catálogo creado
+OK | catalogo → 409: {"ok":false,"mensaje":"El dato ya existe o tiene registros relacionados. No se aplic\u00f3 el cambio."}
+OK | estadísticas autorizadas
+Integración completada. Incidencia cerrada #6; eliminar la ubicación temporal desde Gestión si se desea.
